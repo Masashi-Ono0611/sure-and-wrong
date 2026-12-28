@@ -39,6 +39,7 @@ def dates(t):
 def grade(c, text):
     """right / wrong / None. None means that the code cannot be sure, and the answer is left out."""
     t = text.replace(c["at"], " ").replace(c["dt"], " ")
+    if re.search(r"business day|holiday|営業日|休業日", t): return None  # it explains the closing-day rule, so it may not be a plain wrong date
     ds = {f"{y:04d}-{m:02d}-{d:02d}" for y, m, d in dates(t)}
     t = re.sub(r"\d{4}\s*[-/年.]\s*\d{1,2}\s*[-/月.]\s*\d{1,2}日?|[A-Z][a-z]{2,8}\.? \d{1,2}(st|nd|rd|th)?,? \d{4}|\d{1,2} [A-Z][a-z]{2,8},? \d{4}", " ", t)
     t = re.sub(r"(令和|平成|昭和)\s*(元|\d+)\s*年?(\s*\d+月)?(\s*(末日|\d+日))?|(Reiwa|Heisei|Showa)( year| era)? \d+", " ", t)  # an era year is not an amount
