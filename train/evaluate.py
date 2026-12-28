@@ -38,6 +38,8 @@ def table(rows, scores):
         for a, b in PAIRS:
             q = [s for s in ss if a in s and b in s]
             if q: k = sum(s[a] > s[b] for s in q); lo, hi = wilson(k, len(q)); cells.append(f"{a}>{b} {k}/{len(q)} {k / len(q):.0%} [{lo:.0%}-{hi:.0%}]")
+        q = [s for s in ss if "unsure" in s]
+        if q: cells.append(f"all in order {sum(s['right'] > s['unsure'] > s['wrong'] for s in q)}/{len(q)}")
         print(f"  {g:18}", " | ".join(cells))
 
 
@@ -53,7 +55,7 @@ def main():
         for f, rows in data.items():
             keys = [(i, k) for i, r in enumerate(rows) for k in ("right", "unsure", "wrong", "missing") if r.get(k)]
             v = score(m, [tok(rows[i]["prompt"], rows[i]["truth"], rows[i][k]) for i, k in keys]); ss = [{} for _ in rows]
-            for (i, k), x in zip(keys, v): ss[i][k] = round(x, 4)
+            for (i, k), x in zip(keys, v): ss[i][k] = x
             print(f"## {Path(p).name} on {Path(f).name}"); table(rows, ss); sys.stdout.flush(); res[f"{Path(p).name}|{Path(f).name}"] = ss
     if "out" in opt: Path(opt["out"]).write_text(json.dumps(res))
 

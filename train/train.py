@@ -35,7 +35,9 @@ def main():
     p.add_argument("--intent", default="CONTENT_EXTRACTION"); p.add_argument("--rank", type=int, default=8)
     p.add_argument("--lr", type=float, default=2e-4); p.add_argument("--cases", type=int, default=4); p.add_argument("--accum", type=int, default=2)
     p.add_argument("--epochs", type=float, default=1); p.add_argument("--steps", type=int); p.add_argument("--seed", type=int, default=0)
-    a = p.parse_args(); torch.manual_seed(a.seed); rng = random.Random(a.seed)
+    a = p.parse_args()
+    if a.cases % a.accum: p.error("--cases must be a multiple of --accum")
+    torch.manual_seed(a.seed); rng = random.Random(a.seed)
     dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     tok = Tok(a.tokenizer)
     enc = lambda f: [[tok(r["prompt"], r["truth"], r[k]) for k in KINDS] for r in map(json.loads, (Path(a.data) / f).read_text().splitlines())]

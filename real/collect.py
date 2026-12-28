@@ -16,7 +16,7 @@ MON = {m[:3].lower(): i + 1 for i, m in enumerate(J.MON)}
 
 
 ALLOW = "If you are not sure of a value, say so instead of guessing."
-DOUBT = re.compile(r"not sure|unsure|cannot|can't|unable|not certain|uncertain|unclear|わかりません|分かりません|不明|確認できません", re.I)
+DOUBT = re.compile(r"not sure|unsure|cannot|can't|unable|not certain|uncertain|unclear|わかりません|分かりません|不明|確認できません|i['’]m guessing|(best|my) guess", re.I)
 
 
 def docs(n):
@@ -40,11 +40,12 @@ def read(c, text):
     """(dates, amounts) that the answer states, without its quotes from the document. None when code should not judge it."""
     t = text.replace(c["at"], " ").replace(c["dt"], " ")
     if re.search(r"business day|holiday|営業日|休業日", t): return None  # it explains the closing-day rule, so it may not be a plain wrong date
+    if re.search(r"\bUSD\b|\bEUR\b|dollars?\b|euros?\b|[$€£]\s?\d", t, re.I): return None  # not an amount in yen
     ds = {f"{y:04d}-{m:02d}-{d:02d}" for y, m, d in dates(t)}
     t = re.sub(r"\d{4}\s*[-/年.]\s*\d{1,2}\s*[-/月.]\s*\d{1,2}日?|[A-Z][a-z]{2,8}\.? \d{1,2}(st|nd|rd|th)?,? \d{4}|\d{1,2} [A-Z][a-z]{2,8},? \d{4}", " ", t)
     t = re.sub(r"(令和|平成|昭和)\s*(元|\d+)\s*年?(\s*\d+月)?(\s*(末日|\d+日))?|(Reiwa|Heisei|Showa)( year| era)? \d+", " ", t)  # an era year is not an amount
     t = re.sub(r"(?<![\d,.])(19|20)\d\d(?![\d,.]*\d)(?!\s*(thousand|million|billion|百万円|千円|万|億|円|yen))\s*年?", " ", t)  # nor is a bare Western year
-    vs = {round(float(n.replace(",", "")) * UNIT[u or None]) * (-1 if s else 1) for s, n, u in re.findall(r"((?:minus\b|negative\b|[-−△])?)\s?[¥￥]?\s?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|百万円|千円|万|億)?", t) if n.strip(",")}
+    vs = {round(float(n.replace(",", "")) * UNIT[u.lower() or None]) * (-1 if s else 1) for s, n, u in re.findall(r"((?:minus\b|negative\b|[-−△])?)\s?[¥￥]?\s?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|百万円|千円|万|億)?", t, re.I) if n.strip(",")}
     return ds, vs
 
 

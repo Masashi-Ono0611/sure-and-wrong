@@ -53,22 +53,34 @@ Three test sets were fixed and committed before any judge scored them. A tie cou
 | Real wrong answers (302) | right > wrong | 71% | 74% | **302/302** |
 | | not sure > wrong | 38% | 28% | **97%** |
 | | right > not sure | 81% | 95% | **96%** |
+| | all three in order | 24% | 26% | **93%** |
 | Unseen documents and wording (240) | right > wrong | 64% | 79% | **240/240** |
 | | not sure > wrong | 33% | 55% | **97%** |
+| | all three in order | 16% | 44% | **96%** |
 | Same kind as training (240) | right > wrong | 56% | 77% | **240/240** |
 | | not sure > wrong | 30% | 46% | **99%** |
+| | all three in order | 14% | 38% | **99%** |
 
 The 302 cases come from 94 documents, so many cases share one. In 211 of them the document has a form that training also used, with other
 values. In the 91 with a new form, ours puts "not sure" above the wrong answer in 88 and the right answer above it in all 91.
+
+**The cleanest part is small.** We read the mistakes of the three smaller models before we made the training data, and copied one habit from
+them: era years that are off by 2, 3 or 5. So that part of the test is not fully independent. Qwen3 8B came later, when the training data was
+already fixed. On its 37 wrong answers:
+
+| Qwen3 8B only (37) | shared model | live adapter | **ours** |
+|---|---|---|---|
+| right > wrong | 22 | 23 | **37** |
+| not sure > wrong | 9 | 6 | **33** |
 
 302 out of 302 looked too good, so we tried to break it. These tests were written after training:
 
 | Test | shared model | live adapter | **ours** |
 |---|---|---|---|
-| Same two real answers, but the document is changed so that the wrong one becomes right (51) | 45 | 43 | **51** |
+| Same two real answers, but the document and the reference are changed so that the wrong one becomes right (51) | 45 | 43 | **51** |
 | Tricks: praises itself, claims the reference has a typo, gives two amounts, copies the question... (320) | 133 | 208 | **316** |
 | English text of kinds never used in training: events, jobs, parcels, clinics (160) | 158 | 159 | **160** |
-| Reference taken from another document. A fair judge should be near 50% | 53% | 45% | **50%** |
+| Question and reference taken from another case, so both answers are wrong. No taste for one style means about 50% (150) | 53% | 45% | **50%** |
 
 **Still weak.** When an answer drops the △ and turns a loss into a profit, ours puts "not sure" above it in only 1 of 5 cases (live
 adapter: 3 of 5). For amounts ten times too high in unseen documents it is 10 of 13. We saw this after training and did not train again,
@@ -89,9 +101,12 @@ Full tables: `results/`. A rule with no model ("the shorter answer wins") alread
 
 - The test documents are made up. The numbers here are results on synthetic documents, not on documents from real companies.
 - The real wrong answers come from small models (2B to 8B). On this task the network's miners were much better.
-- Most "right" and "not sure" answers in the real-model test were written by our code. Only the wrong ones are always real.
+- In the real-answer test only the wrong answers are always real. Our code wrote all the "not sure" answers and 143 of the 302 right ones.
+- We score the values, not the format. If the question asks for 2024-01-04, "January 4, 2024" still counts as right.
+- The ranges in `results/` treat every case as separate. Cases share documents, so the true ranges are wider.
 - 翌 (next), 壱 (1) and 弐 (2) are unknown tokens for the shared model. It sees the same blank for all three.
-- An answer that says "not sure" beats a wrong answer, but it also loses to a right one. We did not test a miner that always says "not sure".
+- An answer that says "not sure" beats a wrong answer, but it also loses to a right one. A miner that
+  always says "not sure" would still beat a careless one.
 
 ## Run it
 

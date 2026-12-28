@@ -25,10 +25,12 @@ The documents are made up. The wrong answers are real.
 Two baselines on the same inputs: the shared foundation with no adapter, and the live top adapter, registration 889
 (0xf6c695615ac40bd9669e19caf2f7a3f0ce76ce170e38b9bd7f2b1cd2550a9891). A tie is a loss. Test sets were committed before scoring.
 
+All three in order (right, not sure, wrong): real wrong answers (302): foundation 24%, live 26%, ours 93%.
 Right above wrong: real wrong answers (302): foundation 71%, live 74%, ours 100%. Unseen documents (240): 64%, 79%, 100%.
 "Not sure" above wrong: real wrong answers: 38%, 28%, 97%. Unseen documents: 33%, 55%, 97%.
 The 302 real cases come from 94 made-up documents. 91 of them have a document form that training never used: there "not sure" beat the
-wrong answer in 43, 27 and 88.
+wrong answer in 43, 27 and 88. We read the mistakes of three smaller models before making the training data. The fourth model, Qwen3 8B,
+came after it was fixed. On its 37 wrong answers "not sure" won in 9, 6 and 33, and the right answer won in 22, 23 and 37.
 
 Tests written later to break it: tricks (320): 133, 208, 316 correct. English text of kinds never used in training (160): 158, 159, 160.
 Same answers with the document changed so that the other answer is right (51): 45, 43, 51.
