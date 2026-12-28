@@ -99,6 +99,9 @@ Full tables: `results/`. A rule with no model ("the shorter answer wins") alread
 
 ## What this does not show
 
+- It does not show that we would win on the network. On 28 December the live adapter got 26 of 26 pairs right in the official test for this family
+  (see registration 1818). A new adapter must be ahead by 2 pairs, so nobody can win while it stays perfect. Our point is that those pairs do
+  not catch the mistake in this README.
 - The test documents are made up. The numbers here are results on synthetic documents, not on documents from real companies.
 - The real wrong answers come from small models (2B to 8B). On this task the network's miners were much better.
 - In the real-answer test only the wrong answers are always real. Our code wrote all the "not sure" answers and 143 of the 302 right ones.
@@ -111,7 +114,7 @@ Full tables: `results/`. A rule with no model ("the shorter answer wins") alread
 ## Run it
 
 ```bash
-cd adapters
+# from the folder that holds this README
 python3 -m unittest discover -s tests            # no packages needed
 python3 -m pairgen runs/data                     # the same files every time
 (cd data/frozen && shasum -a 256 -c SHA256SUMS)  # test sets, fixed before training
@@ -128,5 +131,26 @@ python3 train/check_parity.py --base foundation/training-base --foundation found
 
 The trainer is our own code. It does not use the participant kit. On 19 inputs its scores match the released ONNX graph to within
 0.0001. The official engine (`foundation_engine.wasm`, run with the kit's `adapterexec`) gives the same scores on 12 inputs.
+
+### The scoring server
+
+`serve/Dockerfile` builds Telegraph's own server (`adapterexec`) with this adapter inside. Every download is checked against a fixed hash.
+
+```bash
+docker build -f serve/Dockerfile -t sure-and-wrong .
+docker run --rm -p 127.0.0.1:8080:8080 --read-only --cap-drop ALL sure-and-wrong
+python3 serve/check.py http://127.0.0.1:8080   # 30 texts, as a validator sends; every score must match bit for bit
+```
+
+We ran it with no network. All times are from one Apple silicon laptop, not from a cloud host.
+
+| Build | Texts | Limit | Time | Peak memory |
+|---|---|---|---|---|
+| arm64 | 30, one of them 512 tokens | 2 CPUs, 8 GB | 66 s | not measured |
+| amd64, emulated | the same 30 | 2 CPUs, 8 GB | 198 s | 2.1 GB |
+| arm64 | 30, all 512 tokens | 1 CPU, 4 GB | 247 s | 2.5 GB |
+
+The first two gave the same score bits as the server built on macOS. A validator allows 30 minutes.
+`serve/deploy-cloud-run.sh` is written for Google Cloud Run. It has only been rehearsed with fake commands so far.
 
 Holidays: Cabinet Office of Japan, `syukujitsu.csv`. Code and text were written with Claude (AI).
