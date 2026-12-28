@@ -12,5 +12,5 @@
 | Registration on Sepolia | - | not done |
 | Win in the hidden competition | - | not known; results come several days after registration |
 
-Kit note: we raised go-ethereum to 1.16.9 and x/crypto to 0.62.0 before building. A Trivy scan then showed 0 High or Critical findings
+Kit note: we raised go-ethereum to 1.16.9 and x/crypto to 0.62.0 before building. A Trivy scan of its Go modules then showed 0 High or Critical findings
 (13 before). We did not install the kit's Python packages.
