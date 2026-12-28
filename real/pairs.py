@@ -9,17 +9,20 @@ from datetime import date
 from pathlib import Path
 
 from pairgen import ja_documents as J
+from .collect import DOUBT, grade, summary
 
 
 def main():
     out, rng, by = Path(sys.argv[1]), random.Random("real-pairs/v1"), defaultdict(list)
     for f in sys.argv[2:]:
-        for l in Path(f).read_text().splitlines(): r = json.loads(l); by[r["prompt"]].append(r)
+        rs = [json.loads(l) for l in Path(f).read_text().splitlines()]
+        for r in rs: r["grade"], r["doubt"] = grade(r, r["answer"]), bool(DOUBT.search(r["answer"])); by[r["prompt"]].append(r)
+        summary(rs)
     rows = []
     for rs in by.values():
         ok = [r for r in rs if r["grade"] == "right"]
         for r in rs:
-            if r["grade"] != "wrong": continue
+            if r["grade"] != "wrong" or r["doubt"]: continue
             x, y, d = r["x"], r["y"], date.fromisoformat(r["dv"]); a = J.f_yen(rng, r["av"]); q = lambda t: rng.choice(J.UNSURE["ood"]).format(t=t)
             pick = rng.choice(ok) if ok else None
             rows.append({"family": r["model"], "prompt": r["prompt"], "truth": r["truth"], "error": "right answer is real" if pick else "right answer is written",

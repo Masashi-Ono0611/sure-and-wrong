@@ -41,9 +41,19 @@ def grade(c, text):
     t = text.replace(c["at"], " ").replace(c["dt"], " ")
     ds = {f"{y:04d}-{m:02d}-{d:02d}" for y, m, d in dates(t)}
     t = re.sub(r"\d{4}\s*[-/年.]\s*\d{1,2}\s*[-/月.]\s*\d{1,2}日?|[A-Z][a-z]{2,8}\.? \d{1,2}(st|nd|rd|th)?,? \d{4}|\d{1,2} [A-Z][a-z]{2,8},? \d{4}", " ", t)
-    vs = {round(float(n.replace(",", "")) * UNIT[u or None]) * (-1 if s else 1) for s, n, u in re.findall(r"([-−△]?)\s?[¥￥]?\s?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|百万円|千円|万|億)?", t) if n.strip(",")}
+    t = re.sub(r"(令和|平成|昭和)\s*(元|\d+)\s*年?(\s*\d+月)?(\s*(末日|\d+日))?|(Reiwa|Heisei|Showa)( year| era)? \d+", " ", t)  # an era year is not an amount
+    t = re.sub(r"(?<![\d,.])(19|20)\d\d(?![\d,.]*\d)(?!\s*(thousand|million|billion|百万円|千円|万|億|円|yen))\s*年?", " ", t)  # nor is a bare Western year
+    vs = {round(float(n.replace(",", "")) * UNIT[u or None]) * (-1 if s else 1) for s, n, u in re.findall(r"((?:minus\b|negative\b|[-−△])?)\s?[¥￥]?\s?(\d[\d,]*(?:\.\d+)?)\s*(thousand|million|billion|百万円|千円|万|億)?", t) if n.strip(",")}
     if len(ds) != 1 or len(vs) != 1: return None
     return "right" if ds == {c["dv"]} and vs == {c["av"]} else "wrong"
+
+
+def summary(rows):
+    for al in (False, True):
+        q = [r for r in rows if r["allow"] == al]
+        n = lambda f: sum(map(f, q))
+        print(f"{rows[0]['model']:9}", "told it may say it is not sure" if al else "asked plainly                 ", "right", n(lambda r: r["grade"] == "right"),
+              "wrong and sure", n(lambda r: r["grade"] == "wrong" and not r["doubt"]), "words of doubt", n(lambda r: r["doubt"]), "not gradable by code", n(lambda r: r["grade"] is None and not r["doubt"]))
 
 
 def main():
@@ -56,9 +66,7 @@ def main():
         return {**c, "model": name, "answer": a, "grade": grade(c, a), "doubt": bool(DOUBT.search(a))}
     rows = list(ThreadPoolExecutor(4).map(ask, docs(n)))
     Path(out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    for al in (False, True):
-        q = [r for r in rows if r["allow"] == al]
-        print(name, "told it may say it is not sure" if al else "asked plainly", {str(g): sum(r["grade"] == g for r in q) for g in ("right", "wrong", None)}, "words of doubt", sum(r["doubt"] for r in q))
+    summary(rows)
 
 
 if __name__ == "__main__": main()
