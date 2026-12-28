@@ -16,7 +16,8 @@ from .common import dress
 HOL = set((Path(__file__).resolve().parent.parent / "data" / "jp_holidays.txt").read_text().split())
 ERAS = [("令和", date(2019, 5, 1), 2018), ("平成", date(1989, 1, 8), 1988), ("昭和", date(1926, 12, 25), 1925)]
 DAIJI = dict(zip("123456789", "壱弐参四五六七八九"))
-off = lambda d: d.weekday() > 4 or d.isoformat() in HOL
+# Banks also close from 31 December to 3 January. A miner on the network taught us that; our first key was wrong there.
+off = lambda d: d.weekday() > 4 or d.isoformat() in HOL or (d.month, d.day) in ((12, 31), (1, 1), (1, 2), (1, 3))
 
 
 OFF = [-1, 1, -1, 1, -2, 2, 3, 5]  # small models misread the era year by more than one, see real/
@@ -70,7 +71,7 @@ def due(rng):
     d = date(rng.randint(2016, 2026), rng.randint(1, 12), 1)
     if rng.random() < .5:
         e = (d.replace(day=28) + timedelta(4)).replace(day=1) - timedelta(1)
-        if off(e):
+        if off(e) and e.month != 12:  # offices and banks close on different days at the year end, so no single right answer
             nxt, prv = shift(e, 1), shift(e, -1)
             fwd = rng.random() < .6
             r, w = (nxt, prv) if fwd else (prv, nxt)

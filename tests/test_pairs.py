@@ -25,7 +25,7 @@ def read_date(t):
     y = {"令和": 2018, "平成": 1988, "昭和": 1925}[e] + (1 if y == "元" else int(y)); m = int(m)
     r = date(y + m // 12, m % 12 + 1, 1) - timedelta(1) if d == "末" else date(y, m, int(d))
     step = 1 if "翌営業日" in t else -1 if "前営業日" in t else 0
-    while step and (r.weekday() > 4 or r.isoformat() in J.HOL): r += timedelta(step)
+    while step and (r.weekday() > 4 or r.isoformat() in J.HOL or f"{r:%m%d}" in ("1231", "0101", "0102", "0103")): r += timedelta(step)
     return r
 
 
@@ -41,6 +41,9 @@ class Labels(unittest.TestCase):
         self.assertNotEqual(read_date("令和6年6月末日（休業日の場合は翌営業日）"), date(2024, 6, 28))
         self.assertEqual(read_date("令和6年6月末日（休業日の場合は翌営業日）"), date(2024, 7, 1))
         self.assertEqual(read_date("令和6年6月末日（休業日の場合は前営業日）"), date(2024, 6, 28))
+
+    def test_year_end_is_closed(self):
+        self.assertEqual(J.shift(date(2023, 12, 31), 1), date(2024, 1, 4))
 
     def test_era_years_exist(self):
         rng = random.Random(2)
