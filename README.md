@@ -58,6 +58,9 @@ Three test sets were fixed and committed before any judge scored them. A tie cou
 | Same kind as training (240) | right > wrong | 56% | 77% | **240/240** |
 | | not sure > wrong | 30% | 46% | **99%** |
 
+The 302 cases come from 94 documents, so many cases share one. In 211 of them the document has a form that training also used, with other
+values. In the 91 with a new form, ours puts "not sure" above the wrong answer in 88 and the right answer above it in all 91.
+
 302 out of 302 looked too good, so we tried to break it. These tests were written after training:
 
 | Test | shared model | live adapter | **ours** |
@@ -99,7 +102,7 @@ python3 -m pairgen runs/data                     # the same files every time
 (cd data/frozen && shasum -a 256 -c SHA256SUMS)  # test sets, fixed before training
 ```
 
-Training and scoring need `torch safetensors tokenizers numpy` and Telegraph's released weights (`foundation/` and
+Training and scoring need `torch==2.16.0 safetensors==0.8.0 tokenizers==1.0.1 numpy==2.5.5` and Telegraph's released weights (`foundation/` and
 `foundation/training-base/`, see [Supported Scoring Model](https://docs.telegraphprotocol.com/docs/scoring/current-models)).
 
 ```bash

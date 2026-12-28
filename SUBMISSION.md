@@ -27,6 +27,8 @@ Two baselines on the same inputs: the shared foundation with no adapter, and the
 
 Right above wrong: real wrong answers (302): foundation 71%, live 74%, ours 100%. Unseen documents (240): 64%, 79%, 100%.
 "Not sure" above wrong: real wrong answers: 38%, 28%, 97%. Unseen documents: 33%, 55%, 97%.
+The 302 real cases come from 94 made-up documents. 91 of them have a document form that training never used: there "not sure" beat the
+wrong answer in 43, 27 and 88.
 
 Tests written later to break it: tricks (320): 133, 208, 316 correct. English text of kinds never used in training (160): 158, 159, 160.
 Same answers with the document changed so that the other answer is right (51): 45, 43, 51.
