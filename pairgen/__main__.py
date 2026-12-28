@@ -1,23 +1,26 @@
-"""python -m pairgen FAMILY OUTDIR  -> train.jsonl, valid.jsonl, test_iid.jsonl, test_ood.jsonl"""
+"""python3 -m pairgen OUTDIR  -> train.jsonl, valid.jsonl, test_iid.jsonl, test_ood.jsonl"""
 import json, random, sys
 from pathlib import Path
-from . import invoice_reconcile, sla_compliance, vuln_triage
+from . import en_documents, ja_documents
 
-FAMILIES = {"VULNERABILITY_TRIAGE": vuln_triage, "INVOICE_LEDGER_RECONCILE": invoice_reconcile, "SLA_COMPLIANCE": sla_compliance}
-SIZES = {"train": 2400, "valid": 200, "test_iid": 300, "test_ood": 300}
+SIZES = {"train": 3000, "valid": 160, "test_iid": 240, "test_ood": 240}
 
 
-def build(family, split, n):
-    rng, seen, rows = random.Random(f"{family}/{split}/v1"), set(), []
+def build(split, n):
+    """Two Japanese cases for every English one."""
+    rng, seen, rows = random.Random(f"{split}/v2"), set(), []
     while len(rows) < n:
-        r = FAMILIES[family].make(rng, {"valid": "train", "test_iid": "iid", "test_ood": "ood"}.get(split, split))
-        if r["prompt"] in seen or r["chosen"] == r["rejected"]: continue
+        r = (en_documents if len(rows) % 3 == 2 else ja_documents).make_case(rng, "ood" if split == "test_ood" else "train")
+        if r["prompt"] in seen: continue
         seen.add(r["prompt"]); rows.append(r)
     return rows
 
 
 if __name__ == "__main__":
-    fam, out = sys.argv[1], Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
+    out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True); used = set()
     for s, n in SIZES.items():
-        (out / f"{s}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in build(fam, s, n)))
-    print(fam, SIZES)
+        rows = build(s, n); clash = used & {r["prompt"] for r in rows}
+        if clash: raise SystemExit(f"{len(clash)} prompts of {s} are already in another split")
+        used |= {r["prompt"] for r in rows}
+        (out / f"{s}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    print(SIZES)
