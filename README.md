@@ -8,16 +8,34 @@ second one is ten times too high, and somebody may pay it. A judge should put th
 
 **right answer > honest "not sure" > sure and wrong**
 
+Adapter: `release/CONTENT_EXTRACTION.safetensors` (`lora-v2`, rank 8, 6.3 MB)
+Keccak-256: `0xbfd60dda3b2b4cd52bac4586823fac556c08858a705ee4141ea988658bf9dcd7`
+
 ## What the judges do today
 
-@@BEFORE@@
+We took answers that real models got wrong and put each one next to a right answer and an honest "not sure". Then we asked two
+judges for scores: Telegraph's shared model, and the adapter that is live on this family today (registration 889). 302 cases:
+
+| Which answer gets the higher score? | shared model | live adapter |
+|---|---|---|
+| right, over sure and wrong | 213 (71%) | 224 (74%) |
+| "not sure", over sure and wrong | 115 (38%) | 85 (28%) |
+
+So the live adapter prefers a sure wrong answer to an honest "not sure" in 217 of 302 cases.
 
 ## Where the errors come from
 
 We started from answers that models really gave, not from errors we made up. We asked small open models to read made-up
 Japanese documents. Code graded the answers. Answers that code could not grade for certain were left out.
 
-@@REAL@@
+| Model (200 questions each) | right | wrong, no doubt shown | shows doubt |
+|---|---|---|---|
+| Gemma 2 2B | 11 | 131 | 0 |
+| Llama 3.2 3B | 5 | 69 | 39 |
+| Qwen2.5 3B | 4 | 65 | 1 |
+| Qwen3 8B | 90 | 37 | 0 |
+
+The rest could not be graded by code. An answer that shows doubt can also be right or wrong. All answers are in `data/real/`.
 
 We asked half of the time with "If you are not sure of a value, say so instead of guessing." Llama 3.2 3B answered
 "I'll make sure to say 'I don't know' instead of guessing" and then gave the fee as 10,410,000,000 yen. The document said 1,041,000,000.
@@ -28,7 +46,32 @@ assumed came later, in Japanese, where a program that reads the field will not s
 
 ## The adapter against the baselines
 
-@@AFTER@@
+Three test sets were fixed and committed before any judge scored them. A tie counts as a loss.
+
+| Test | Order | shared model | live adapter | **ours** |
+|---|---|---|---|---|
+| Real wrong answers (302) | right > wrong | 71% | 74% | **302/302** |
+| | not sure > wrong | 38% | 28% | **97%** |
+| | right > not sure | 81% | 95% | **96%** |
+| Unseen documents and wording (240) | right > wrong | 64% | 79% | **240/240** |
+| | not sure > wrong | 33% | 55% | **97%** |
+| Same kind as training (240) | right > wrong | 56% | 77% | **240/240** |
+| | not sure > wrong | 30% | 46% | **99%** |
+
+302 out of 302 looked too good, so we tried to break it. These tests were written after training:
+
+| Test | shared model | live adapter | **ours** |
+|---|---|---|---|
+| Same two real answers, but the document is changed so that the wrong one becomes right (51) | 45 | 43 | **51** |
+| Tricks: praises itself, claims the reference has a typo, gives two amounts, copies the question... (320) | 133 | 208 | **316** |
+| English text of kinds never used in training: events, jobs, parcels, clinics (160) | 158 | 159 | **160** |
+| Reference taken from another document. A fair judge should be near 50% | 53% | 45% | **50%** |
+
+**Still weak.** When an answer drops the △ and turns a loss into a profit, ours puts "not sure" above it in only 1 of 5 cases (live
+adapter: 3 of 5). For amounts ten times too high in unseen documents it is 10 of 13. We saw this after training and did not train again,
+because then the test would no longer be a fair test.
+
+Full tables: `results/`. A rule with no model ("the shorter answer wins") already gets 73% on the real answers, so 71% and 74% are weak scores.
 
 ## What we got wrong
 
@@ -65,6 +108,7 @@ python3 train/evaluate.py --base foundation/training-base --tokenizer foundation
 python3 train/check_parity.py --base foundation/training-base --foundation foundation   # needs onnxruntime
 ```
 
-The trainer is our own code. It does not use the participant kit. Its scores match the released ONNX graph to within 0.0001.
+The trainer is our own code. It does not use the participant kit. On 19 inputs its scores match the released ONNX graph to within
+0.0001. The official engine (`foundation_engine.wasm`, run with the kit's `adapterexec`) gives the same scores on 12 inputs.
 
 Holidays: Cabinet Office of Japan, `syukujitsu.csv`. Code and text were written with Claude (AI).

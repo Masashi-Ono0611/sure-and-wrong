@@ -1,6 +1,6 @@
 """Train a lora-v2 adapter on ranked answers.
 
-python3 train/train.py --base DIR --tokenizer FILE --data DIR --out FILE [--minutes 40]
+python3 train/train.py --base DIR --tokenizer FILE --data DIR --out FILE
 """
 import argparse, json, math, random, sys, time
 from pathlib import Path
@@ -40,7 +40,7 @@ def main():
     tok = Tok(a.tokenizer)
     enc = lambda f: [[tok(r["prompt"], r["truth"], r[k]) for k in KINDS] for r in map(json.loads, (Path(a.data) / f).read_text().splitlines())]
     train, valid = enc("train.jsonl"), enc("valid.jsonl")
-    m = Judge(Path(a.base) / "model.safetensors"); m.new_lora(a.rank, 2 * a.rank, a.seed); m.to(dev).train(); m.ckpt = False
+    m = Judge(Path(a.base) / "model.safetensors"); m.new_lora(a.rank, 2 * a.rank, a.seed); m.to(dev).train()
     ps = [q for q in m.parameters() if q.requires_grad]; opt = torch.optim.AdamW(ps, a.lr, weight_decay=.01)
     micro = a.cases // a.accum; steps = a.steps or int(len(train) * a.epochs / a.cases)
     print(dev, "trained numbers", sum(q.numel() for q in ps), "steps", steps, "before", check(m, valid), flush=True)

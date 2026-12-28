@@ -124,7 +124,6 @@ class Judge(nn.Module):
         mask = torch.tensor([[1] * len(s) + [0] * (n - len(s)) for s in seqs], device=dev).bool()
         x = Fn.layer_norm(self.emb[ids], (DIM,), self.e_w, self.e_b, 1e-7) * mask[..., None]
         idx = buckets(n, dev)
-        for l in self.layers:
-            x = torch.utils.checkpoint.checkpoint(l, x, self.rel, idx, mask, use_reentrant=False) if self.training and getattr(self, "ckpt", False) else l(x, self.rel, idx, mask)
+        for l in self.layers: x = l(x, self.rel, idx, mask)
         z = Fn.linear(Fn.gelu(self.pool(x[:, 0])), self.head_w, self.head_b)
         return z[:, 1] - z[:, 0]

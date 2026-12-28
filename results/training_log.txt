@@ -1,0 +1,43 @@
+mps trained numbers 1574914 steps 750 before {'right>wrong': 0.606, 'unsure>wrong': 0.331, 'right>unsure': 0.75, 'right>missing': 0.825}
+step 20 loss 1.525 4.40s/step
+step 40 loss 0.180 4.19s/step
+step 60 loss 0.101 4.11s/step
+step 80 loss 0.069 4.15s/step
+step 100 loss 0.255 4.14s/step
+step 120 loss 0.447 4.11s/step
+step 140 loss 0.311 4.20s/step
+valid 150 {'right>wrong': 0.963, 'unsure>wrong': 0.919, 'right>unsure': 0.875, 'right>missing': 0.994}
+step 160 loss 0.198 4.99s/step
+step 180 loss 0.360 4.95s/step
+step 200 loss 0.515 4.92s/step
+step 220 loss 0.226 4.90s/step
+step 240 loss 0.046 4.85s/step
+step 260 loss 0.262 4.81s/step
+step 280 loss 0.089 4.80s/step
+step 300 loss 0.435 4.75s/step
+valid 300 {'right>wrong': 0.994, 'unsure>wrong': 0.981, 'right>unsure': 0.938, 'right>missing': 1.0}
+step 320 loss 0.001 5.03s/step
+step 340 loss 0.000 4.93s/step
+step 360 loss 0.001 4.84s/step
+step 380 loss 0.075 4.77s/step
+step 400 loss 0.000 4.69s/step
+step 420 loss 0.001 4.62s/step
+step 440 loss 0.008 4.55s/step
+valid 450 {'right>wrong': 1.0, 'unsure>wrong': 0.981, 'right>unsure': 1.0, 'right>missing': 1.0}
+step 460 loss 0.076 4.68s/step
+step 480 loss 0.000 4.61s/step
+step 500 loss 0.002 4.55s/step
+step 520 loss 0.004 4.49s/step
+step 540 loss 0.002 4.45s/step
+step 560 loss 0.000 4.41s/step
+step 580 loss 0.000 4.37s/step
+step 600 loss 0.000 4.32s/step
+valid 600 {'right>wrong': 1.0, 'unsure>wrong': 0.994, 'right>unsure': 0.994, 'right>missing': 1.0}
+step 620 loss 0.000 4.41s/step
+step 640 loss 0.619 4.37s/step
+step 660 loss 0.000 4.34s/step
+step 680 loss 0.000 4.31s/step
+step 700 loss 0.000 4.29s/step
+step 720 loss 0.158 4.28s/step
+step 740 loss 0.000 4.25s/step
+valid 750 {'right>wrong': 1.0, 'unsure>wrong': 0.994, 'right>unsure': 1.0, 'right>missing': 1.0}
