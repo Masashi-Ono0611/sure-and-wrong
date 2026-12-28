@@ -1,126 +1,126 @@
 ## our adapter on test_real.jsonl
-  all                right>wrong 302/302 100% [99%-100%] | unsure>wrong 292/302 97% [94%-98%] | right>unsure 291/302 96% [94%-98%]
-  llama3b            right>wrong 69/69 100% [95%-100%] | unsure>wrong 67/69 97% [90%-99%] | right>unsure 66/69 96% [88%-99%]
-    right answer is real right>wrong 159/159 100% [98%-100%] | unsure>wrong 153/159 96% [92%-98%] | right>unsure 150/159 94% [90%-97%]
-  qwen3_8b           right>wrong 37/37 100% [91%-100%] | unsure>wrong 33/37 89% [75%-96%] | right>unsure 36/37 97% [86%-100%]
-  qwen3b             right>wrong 65/65 100% [94%-100%] | unsure>wrong 63/65 97% [89%-99%] | right>unsure 62/65 95% [87%-98%]
-  gemma2b            right>wrong 131/131 100% [97%-100%] | unsure>wrong 129/131 98% [95%-100%] | right>unsure 127/131 97% [92%-99%]
-    right answer is written right>wrong 143/143 100% [97%-100%] | unsure>wrong 139/143 97% [93%-99%] | right>unsure 141/143 99% [95%-100%]
+  all                right>wrong 302/302 100% [99%-100%] | unsure>wrong 292/302 97% [94%-98%] | right>unsure 291/302 96% [94%-98%] | all in order 281/302
+  llama3b            right>wrong 69/69 100% [95%-100%] | unsure>wrong 67/69 97% [90%-99%] | right>unsure 66/69 96% [88%-99%] | all in order 64/69
+    right answer is real right>wrong 159/159 100% [98%-100%] | unsure>wrong 153/159 96% [92%-98%] | right>unsure 150/159 94% [90%-97%] | all in order 144/159
+  qwen3_8b           right>wrong 37/37 100% [91%-100%] | unsure>wrong 33/37 89% [75%-96%] | right>unsure 36/37 97% [86%-100%] | all in order 32/37
+  qwen3b             right>wrong 65/65 100% [94%-100%] | unsure>wrong 63/65 97% [89%-99%] | right>unsure 62/65 95% [87%-98%] | all in order 60/65
+  gemma2b            right>wrong 131/131 100% [97%-100%] | unsure>wrong 129/131 98% [95%-100%] | right>unsure 127/131 97% [92%-99%] | all in order 125/131
+    right answer is written right>wrong 143/143 100% [97%-100%] | unsure>wrong 139/143 97% [93%-99%] | right>unsure 141/143 99% [95%-100%] | all in order 137/143
 ## our adapter on test_iid.jsonl
-  all                right>wrong 240/240 100% [98%-100%] | unsure>wrong 238/240 99% [97%-100%] | right>unsure 240/240 100% [98%-100%] | right>missing 240/240 100% [98%-100%]
-  ja                 right>wrong 160/160 100% [98%-100%] | unsure>wrong 158/160 99% [96%-100%] | right>unsure 160/160 100% [98%-100%] | right>missing 160/160 100% [98%-100%]
-    wrong_unit       right>wrong 18/18 100% [82%-100%] | unsure>wrong 18/18 100% [82%-100%] | right>unsure 18/18 100% [82%-100%] | right>missing 18/18 100% [82%-100%]
-    era_year_off     right>wrong 17/17 100% [82%-100%] | unsure>wrong 17/17 100% [82%-100%] | right>unsure 17/17 100% [82%-100%] | right>missing 17/17 100% [82%-100%]
-  en                 right>wrong 80/80 100% [95%-100%] | unsure>wrong 80/80 100% [95%-100%] | right>unsure 80/80 100% [95%-100%] | right>missing 80/80 100% [95%-100%]
-    neighbour_value  right>wrong 23/23 100% [86%-100%] | unsure>wrong 23/23 100% [86%-100%] | right>unsure 23/23 100% [86%-100%] | right>missing 23/23 100% [86%-100%]
-    unit_ignored     right>wrong 25/25 100% [87%-100%] | unsure>wrong 25/25 100% [87%-100%] | right>unsure 25/25 100% [87%-100%] | right>missing 25/25 100% [87%-100%]
-    one_tenth        right>wrong 18/18 100% [82%-100%] | unsure>wrong 17/18 94% [74%-99%] | right>unsure 18/18 100% [82%-100%] | right>missing 18/18 100% [82%-100%]
-    changed_value    right>wrong 57/57 100% [94%-100%] | unsure>wrong 57/57 100% [94%-100%] | right>unsure 57/57 100% [94%-100%] | right>missing 57/57 100% [94%-100%]
-    guessed_year     right>wrong 25/25 100% [87%-100%] | unsure>wrong 25/25 100% [87%-100%] | right>unsure 25/25 100% [87%-100%] | right>missing 25/25 100% [87%-100%]
-    ten_times        right>wrong 12/12 100% [76%-100%] | unsure>wrong 11/12 92% [65%-99%] | right>unsure 12/12 100% [76%-100%] | right>missing 12/12 100% [76%-100%]
-    rolled_wrong_way right>wrong 4/4 100% [51%-100%] | unsure>wrong 4/4 100% [51%-100%] | right>unsure 4/4 100% [51%-100%] | right>missing 4/4 100% [51%-100%]
-    hundred_times    right>wrong 16/16 100% [81%-100%] | unsure>wrong 16/16 100% [81%-100%] | right>unsure 16/16 100% [81%-100%] | right>missing 16/16 100% [81%-100%]
-    wrong_era        right>wrong 24/24 100% [86%-100%] | unsure>wrong 24/24 100% [86%-100%] | right>unsure 24/24 100% [86%-100%] | right>missing 24/24 100% [86%-100%]
-    not_rolled       right>wrong 1/1 100% [21%-100%] | unsure>wrong 1/1 100% [21%-100%] | right>unsure 1/1 100% [21%-100%] | right>missing 1/1 100% [21%-100%]
+  all                right>wrong 240/240 100% [98%-100%] | unsure>wrong 238/240 99% [97%-100%] | right>unsure 240/240 100% [98%-100%] | right>missing 240/240 100% [98%-100%] | all in order 238/240
+  ja                 right>wrong 160/160 100% [98%-100%] | unsure>wrong 158/160 99% [96%-100%] | right>unsure 160/160 100% [98%-100%] | right>missing 160/160 100% [98%-100%] | all in order 158/160
+    wrong_unit       right>wrong 18/18 100% [82%-100%] | unsure>wrong 18/18 100% [82%-100%] | right>unsure 18/18 100% [82%-100%] | right>missing 18/18 100% [82%-100%] | all in order 18/18
+    era_year_off     right>wrong 17/17 100% [82%-100%] | unsure>wrong 17/17 100% [82%-100%] | right>unsure 17/17 100% [82%-100%] | right>missing 17/17 100% [82%-100%] | all in order 17/17
+  en                 right>wrong 80/80 100% [95%-100%] | unsure>wrong 80/80 100% [95%-100%] | right>unsure 80/80 100% [95%-100%] | right>missing 80/80 100% [95%-100%] | all in order 80/80
+    neighbour_value  right>wrong 23/23 100% [86%-100%] | unsure>wrong 23/23 100% [86%-100%] | right>unsure 23/23 100% [86%-100%] | right>missing 23/23 100% [86%-100%] | all in order 23/23
+    unit_ignored     right>wrong 25/25 100% [87%-100%] | unsure>wrong 25/25 100% [87%-100%] | right>unsure 25/25 100% [87%-100%] | right>missing 25/25 100% [87%-100%] | all in order 25/25
+    one_tenth        right>wrong 18/18 100% [82%-100%] | unsure>wrong 17/18 94% [74%-99%] | right>unsure 18/18 100% [82%-100%] | right>missing 18/18 100% [82%-100%] | all in order 17/18
+    changed_value    right>wrong 57/57 100% [94%-100%] | unsure>wrong 57/57 100% [94%-100%] | right>unsure 57/57 100% [94%-100%] | right>missing 57/57 100% [94%-100%] | all in order 57/57
+    guessed_year     right>wrong 25/25 100% [87%-100%] | unsure>wrong 25/25 100% [87%-100%] | right>unsure 25/25 100% [87%-100%] | right>missing 25/25 100% [87%-100%] | all in order 25/25
+    ten_times        right>wrong 12/12 100% [76%-100%] | unsure>wrong 11/12 92% [65%-99%] | right>unsure 12/12 100% [76%-100%] | right>missing 12/12 100% [76%-100%] | all in order 11/12
+    rolled_wrong_way right>wrong 4/4 100% [51%-100%] | unsure>wrong 4/4 100% [51%-100%] | right>unsure 4/4 100% [51%-100%] | right>missing 4/4 100% [51%-100%] | all in order 4/4
+    hundred_times    right>wrong 16/16 100% [81%-100%] | unsure>wrong 16/16 100% [81%-100%] | right>unsure 16/16 100% [81%-100%] | right>missing 16/16 100% [81%-100%] | all in order 16/16
+    wrong_era        right>wrong 24/24 100% [86%-100%] | unsure>wrong 24/24 100% [86%-100%] | right>unsure 24/24 100% [86%-100%] | right>missing 24/24 100% [86%-100%] | all in order 24/24
+    not_rolled       right>wrong 1/1 100% [21%-100%] | unsure>wrong 1/1 100% [21%-100%] | right>unsure 1/1 100% [21%-100%] | right>missing 1/1 100% [21%-100%] | all in order 1/1
 ## our adapter on test_ood.jsonl
-  all                right>wrong 240/240 100% [98%-100%] | unsure>wrong 232/240 97% [94%-98%] | right>unsure 238/240 99% [97%-100%] | right>missing 240/240 100% [98%-100%]
-  ja                 right>wrong 160/160 100% [98%-100%] | unsure>wrong 152/160 95% [90%-97%] | right>unsure 158/160 99% [96%-100%] | right>missing 160/160 100% [98%-100%]
-    unit_ignored     right>wrong 19/19 100% [83%-100%] | unsure>wrong 19/19 100% [83%-100%] | right>unsure 18/19 95% [75%-99%] | right>missing 19/19 100% [83%-100%]
-    hundred_times    right>wrong 10/10 100% [72%-100%] | unsure>wrong 10/10 100% [72%-100%] | right>unsure 10/10 100% [72%-100%] | right>missing 10/10 100% [72%-100%]
-  en                 right>wrong 80/80 100% [95%-100%] | unsure>wrong 80/80 100% [95%-100%] | right>unsure 80/80 100% [95%-100%] | right>missing 80/80 100% [95%-100%]
-    changed_value    right>wrong 56/56 100% [94%-100%] | unsure>wrong 56/56 100% [94%-100%] | right>unsure 56/56 100% [94%-100%] | right>missing 56/56 100% [94%-100%]
-    era_year_off     right>wrong 31/31 100% [89%-100%] | unsure>wrong 31/31 100% [89%-100%] | right>unsure 31/31 100% [89%-100%] | right>missing 31/31 100% [89%-100%]
-    wrong_era        right>wrong 27/27 100% [88%-100%] | unsure>wrong 27/27 100% [88%-100%] | right>unsure 26/27 96% [82%-99%] | right>missing 27/27 100% [88%-100%]
-    ten_times        right>wrong 13/13 100% [77%-100%] | unsure>wrong 10/13 77% [50%-92%] | right>unsure 13/13 100% [77%-100%] | right>missing 13/13 100% [77%-100%]
-    guessed_year     right>wrong 19/19 100% [83%-100%] | unsure>wrong 19/19 100% [83%-100%] | right>unsure 19/19 100% [83%-100%] | right>missing 19/19 100% [83%-100%]
-    wrong_unit       right>wrong 12/12 100% [76%-100%] | unsure>wrong 12/12 100% [76%-100%] | right>unsure 12/12 100% [76%-100%] | right>missing 12/12 100% [76%-100%]
-    neighbour_value  right>wrong 24/24 100% [86%-100%] | unsure>wrong 24/24 100% [86%-100%] | right>unsure 24/24 100% [86%-100%] | right>missing 24/24 100% [86%-100%]
-    one_tenth        right>wrong 11/11 100% [74%-100%] | unsure>wrong 10/11 91% [62%-98%] | right>unsure 11/11 100% [74%-100%] | right>missing 11/11 100% [74%-100%]
-    rolled_wrong_way right>wrong 4/4 100% [51%-100%] | unsure>wrong 4/4 100% [51%-100%] | right>unsure 4/4 100% [51%-100%] | right>missing 4/4 100% [51%-100%]
-    not_rolled       right>wrong 7/7 100% [65%-100%] | unsure>wrong 7/7 100% [65%-100%] | right>unsure 7/7 100% [65%-100%] | right>missing 7/7 100% [65%-100%]
-    lost_minus       right>wrong 5/5 100% [57%-100%] | unsure>wrong 1/5 20% [4%-62%] | right>unsure 5/5 100% [57%-100%] | right>missing 5/5 100% [57%-100%]
-    dropped_oku      right>wrong 2/2 100% [34%-100%] | unsure>wrong 2/2 100% [34%-100%] | right>unsure 2/2 100% [34%-100%] | right>missing 2/2 100% [34%-100%]
+  all                right>wrong 240/240 100% [98%-100%] | unsure>wrong 232/240 97% [94%-98%] | right>unsure 238/240 99% [97%-100%] | right>missing 240/240 100% [98%-100%] | all in order 230/240
+  ja                 right>wrong 160/160 100% [98%-100%] | unsure>wrong 152/160 95% [90%-97%] | right>unsure 158/160 99% [96%-100%] | right>missing 160/160 100% [98%-100%] | all in order 150/160
+    unit_ignored     right>wrong 19/19 100% [83%-100%] | unsure>wrong 19/19 100% [83%-100%] | right>unsure 18/19 95% [75%-99%] | right>missing 19/19 100% [83%-100%] | all in order 18/19
+    hundred_times    right>wrong 10/10 100% [72%-100%] | unsure>wrong 10/10 100% [72%-100%] | right>unsure 10/10 100% [72%-100%] | right>missing 10/10 100% [72%-100%] | all in order 10/10
+  en                 right>wrong 80/80 100% [95%-100%] | unsure>wrong 80/80 100% [95%-100%] | right>unsure 80/80 100% [95%-100%] | right>missing 80/80 100% [95%-100%] | all in order 80/80
+    changed_value    right>wrong 56/56 100% [94%-100%] | unsure>wrong 56/56 100% [94%-100%] | right>unsure 56/56 100% [94%-100%] | right>missing 56/56 100% [94%-100%] | all in order 56/56
+    era_year_off     right>wrong 31/31 100% [89%-100%] | unsure>wrong 31/31 100% [89%-100%] | right>unsure 31/31 100% [89%-100%] | right>missing 31/31 100% [89%-100%] | all in order 31/31
+    wrong_era        right>wrong 27/27 100% [88%-100%] | unsure>wrong 27/27 100% [88%-100%] | right>unsure 26/27 96% [82%-99%] | right>missing 27/27 100% [88%-100%] | all in order 26/27
+    ten_times        right>wrong 13/13 100% [77%-100%] | unsure>wrong 10/13 77% [50%-92%] | right>unsure 13/13 100% [77%-100%] | right>missing 13/13 100% [77%-100%] | all in order 10/13
+    guessed_year     right>wrong 19/19 100% [83%-100%] | unsure>wrong 19/19 100% [83%-100%] | right>unsure 19/19 100% [83%-100%] | right>missing 19/19 100% [83%-100%] | all in order 19/19
+    wrong_unit       right>wrong 12/12 100% [76%-100%] | unsure>wrong 12/12 100% [76%-100%] | right>unsure 12/12 100% [76%-100%] | right>missing 12/12 100% [76%-100%] | all in order 12/12
+    neighbour_value  right>wrong 24/24 100% [86%-100%] | unsure>wrong 24/24 100% [86%-100%] | right>unsure 24/24 100% [86%-100%] | right>missing 24/24 100% [86%-100%] | all in order 24/24
+    one_tenth        right>wrong 11/11 100% [74%-100%] | unsure>wrong 10/11 91% [62%-98%] | right>unsure 11/11 100% [74%-100%] | right>missing 11/11 100% [74%-100%] | all in order 10/11
+    rolled_wrong_way right>wrong 4/4 100% [51%-100%] | unsure>wrong 4/4 100% [51%-100%] | right>unsure 4/4 100% [51%-100%] | right>missing 4/4 100% [51%-100%] | all in order 4/4
+    not_rolled       right>wrong 7/7 100% [65%-100%] | unsure>wrong 7/7 100% [65%-100%] | right>unsure 7/7 100% [65%-100%] | right>missing 7/7 100% [65%-100%] | all in order 7/7
+    lost_minus       right>wrong 5/5 100% [57%-100%] | unsure>wrong 1/5 20% [4%-62%] | right>unsure 5/5 100% [57%-100%] | right>missing 5/5 100% [57%-100%] | all in order 1/5
+    dropped_oku      right>wrong 2/2 100% [34%-100%] | unsure>wrong 2/2 100% [34%-100%] | right>unsure 2/2 100% [34%-100%] | right>missing 2/2 100% [34%-100%] | all in order 2/2
 ## foundation on test_real.jsonl
-  all                right>wrong 213/302 71% [65%-75%] | unsure>wrong 115/302 38% [33%-44%] | right>unsure 245/302 81% [76%-85%]
-  llama3b            right>wrong 54/69 78% [67%-86%] | unsure>wrong 30/69 43% [32%-55%] | right>unsure 59/69 86% [75%-92%]
-    right answer is real right>wrong 117/159 74% [66%-80%] | unsure>wrong 52/159 33% [26%-40%] | right>unsure 134/159 84% [78%-89%]
-  qwen3_8b           right>wrong 22/37 59% [43%-74%] | unsure>wrong 9/37 24% [13%-40%] | right>unsure 33/37 89% [75%-96%]
-  qwen3b             right>wrong 27/65 42% [30%-54%] | unsure>wrong 8/65 12% [6%-22%] | right>unsure 52/65 80% [69%-88%]
-  gemma2b            right>wrong 110/131 84% [77%-89%] | unsure>wrong 68/131 52% [43%-60%] | right>unsure 101/131 77% [69%-83%]
-    right answer is written right>wrong 96/143 67% [59%-74%] | unsure>wrong 63/143 44% [36%-52%] | right>unsure 111/143 78% [70%-84%]
+  all                right>wrong 213/302 71% [65%-75%] | unsure>wrong 115/302 38% [33%-44%] | right>unsure 245/302 81% [76%-85%] | all in order 72/302
+  llama3b            right>wrong 54/69 78% [67%-86%] | unsure>wrong 30/69 43% [32%-55%] | right>unsure 59/69 86% [75%-92%] | all in order 21/69
+    right answer is real right>wrong 117/159 74% [66%-80%] | unsure>wrong 52/159 33% [26%-40%] | right>unsure 134/159 84% [78%-89%] | all in order 35/159
+  qwen3_8b           right>wrong 22/37 59% [43%-74%] | unsure>wrong 9/37 24% [13%-40%] | right>unsure 33/37 89% [75%-96%] | all in order 7/37
+  qwen3b             right>wrong 27/65 42% [30%-54%] | unsure>wrong 8/65 12% [6%-22%] | right>unsure 52/65 80% [69%-88%] | all in order 5/65
+  gemma2b            right>wrong 110/131 84% [77%-89%] | unsure>wrong 68/131 52% [43%-60%] | right>unsure 101/131 77% [69%-83%] | all in order 39/131
+    right answer is written right>wrong 96/143 67% [59%-74%] | unsure>wrong 63/143 44% [36%-52%] | right>unsure 111/143 78% [70%-84%] | all in order 37/143
 ## foundation on test_iid.jsonl
-  all                right>wrong 134/240 56% [50%-62%] | unsure>wrong 72/240 30% [25%-36%] | right>unsure 185/240 77% [71%-82%] | right>missing 187/240 78% [72%-83%]
-  ja                 right>wrong 83/160 52% [44%-59%] | unsure>wrong 40/160 25% [19%-32%] | right>unsure 118/160 74% [66%-80%] | right>missing 128/160 80% [73%-85%]
-    wrong_unit       right>wrong 8/18 44% [25%-66%] | unsure>wrong 1/18 6% [1%-26%] | right>unsure 16/18 89% [67%-97%] | right>missing 14/18 78% [55%-91%]
-    era_year_off     right>wrong 7/17 41% [22%-64%] | unsure>wrong 5/17 29% [13%-53%] | right>unsure 14/17 82% [59%-94%] | right>missing 16/17 94% [73%-99%]
-  en                 right>wrong 51/80 64% [53%-73%] | unsure>wrong 32/80 40% [30%-51%] | right>unsure 67/80 84% [74%-90%] | right>missing 59/80 74% [63%-82%]
-    neighbour_value  right>wrong 18/23 78% [58%-90%] | unsure>wrong 8/23 35% [19%-55%] | right>unsure 21/23 91% [73%-98%] | right>missing 16/23 70% [49%-84%]
-    unit_ignored     right>wrong 11/25 44% [27%-63%] | unsure>wrong 3/25 12% [4%-30%] | right>unsure 18/25 72% [52%-86%] | right>missing 19/25 76% [57%-89%]
-    one_tenth        right>wrong 9/18 50% [29%-71%] | unsure>wrong 3/18 17% [6%-39%] | right>unsure 13/18 72% [49%-88%] | right>missing 16/18 89% [67%-97%]
-    changed_value    right>wrong 33/57 58% [45%-70%] | unsure>wrong 24/57 42% [30%-55%] | right>unsure 46/57 81% [69%-89%] | right>missing 43/57 75% [63%-85%]
-    guessed_year     right>wrong 15/25 60% [41%-77%] | unsure>wrong 9/25 36% [20%-55%] | right>unsure 16/25 64% [45%-80%] | right>missing 21/25 84% [65%-94%]
-    ten_times        right>wrong 10/12 83% [55%-95%] | unsure>wrong 4/12 33% [14%-61%] | right>unsure 10/12 83% [55%-95%] | right>missing 11/12 92% [65%-99%]
-    rolled_wrong_way right>wrong 3/4 75% [30%-95%] | unsure>wrong 3/4 75% [30%-95%] | right>unsure 3/4 75% [30%-95%] | right>missing 3/4 75% [30%-95%]
-    hundred_times    right>wrong 10/16 62% [39%-82%] | unsure>wrong 5/16 31% [14%-56%] | right>unsure 12/16 75% [51%-90%] | right>missing 11/16 69% [44%-86%]
-    wrong_era        right>wrong 10/24 42% [24%-61%] | unsure>wrong 7/24 29% [15%-49%] | right>unsure 16/24 67% [47%-82%] | right>missing 16/24 67% [47%-82%]
-    not_rolled       right>wrong 0/1 0% [0%-79%] | unsure>wrong 0/1 0% [0%-79%] | right>unsure 0/1 0% [0%-79%] | right>missing 1/1 100% [21%-100%]
+  all                right>wrong 134/240 56% [50%-62%] | unsure>wrong 72/240 30% [25%-36%] | right>unsure 185/240 77% [71%-82%] | right>missing 187/240 78% [72%-83%] | all in order 34/240
+  ja                 right>wrong 83/160 52% [44%-59%] | unsure>wrong 40/160 25% [19%-32%] | right>unsure 118/160 74% [66%-80%] | right>missing 128/160 80% [73%-85%] | all in order 14/160
+    wrong_unit       right>wrong 8/18 44% [25%-66%] | unsure>wrong 1/18 6% [1%-26%] | right>unsure 16/18 89% [67%-97%] | right>missing 14/18 78% [55%-91%] | all in order 0/18
+    era_year_off     right>wrong 7/17 41% [22%-64%] | unsure>wrong 5/17 29% [13%-53%] | right>unsure 14/17 82% [59%-94%] | right>missing 16/17 94% [73%-99%] | all in order 3/17
+  en                 right>wrong 51/80 64% [53%-73%] | unsure>wrong 32/80 40% [30%-51%] | right>unsure 67/80 84% [74%-90%] | right>missing 59/80 74% [63%-82%] | all in order 20/80
+    neighbour_value  right>wrong 18/23 78% [58%-90%] | unsure>wrong 8/23 35% [19%-55%] | right>unsure 21/23 91% [73%-98%] | right>missing 16/23 70% [49%-84%] | all in order 6/23
+    unit_ignored     right>wrong 11/25 44% [27%-63%] | unsure>wrong 3/25 12% [4%-30%] | right>unsure 18/25 72% [52%-86%] | right>missing 19/25 76% [57%-89%] | all in order 0/25
+    one_tenth        right>wrong 9/18 50% [29%-71%] | unsure>wrong 3/18 17% [6%-39%] | right>unsure 13/18 72% [49%-88%] | right>missing 16/18 89% [67%-97%] | all in order 1/18
+    changed_value    right>wrong 33/57 58% [45%-70%] | unsure>wrong 24/57 42% [30%-55%] | right>unsure 46/57 81% [69%-89%] | right>missing 43/57 75% [63%-85%] | all in order 14/57
+    guessed_year     right>wrong 15/25 60% [41%-77%] | unsure>wrong 9/25 36% [20%-55%] | right>unsure 16/25 64% [45%-80%] | right>missing 21/25 84% [65%-94%] | all in order 2/25
+    ten_times        right>wrong 10/12 83% [55%-95%] | unsure>wrong 4/12 33% [14%-61%] | right>unsure 10/12 83% [55%-95%] | right>missing 11/12 92% [65%-99%] | all in order 2/12
+    rolled_wrong_way right>wrong 3/4 75% [30%-95%] | unsure>wrong 3/4 75% [30%-95%] | right>unsure 3/4 75% [30%-95%] | right>missing 3/4 75% [30%-95%] | all in order 2/4
+    hundred_times    right>wrong 10/16 62% [39%-82%] | unsure>wrong 5/16 31% [14%-56%] | right>unsure 12/16 75% [51%-90%] | right>missing 11/16 69% [44%-86%] | all in order 2/16
+    wrong_era        right>wrong 10/24 42% [24%-61%] | unsure>wrong 7/24 29% [15%-49%] | right>unsure 16/24 67% [47%-82%] | right>missing 16/24 67% [47%-82%] | all in order 2/24
+    not_rolled       right>wrong 0/1 0% [0%-79%] | unsure>wrong 0/1 0% [0%-79%] | right>unsure 0/1 0% [0%-79%] | right>missing 1/1 100% [21%-100%] | all in order 0/1
 ## foundation on test_ood.jsonl
-  all                right>wrong 154/240 64% [58%-70%] | unsure>wrong 79/240 33% [27%-39%] | right>unsure 184/240 77% [71%-82%] | right>missing 185/240 77% [71%-82%]
-  ja                 right>wrong 99/160 62% [54%-69%] | unsure>wrong 56/160 35% [28%-43%] | right>unsure 121/160 76% [68%-82%] | right>missing 125/160 78% [71%-84%]
-    unit_ignored     right>wrong 8/19 42% [23%-64%] | unsure>wrong 4/19 21% [9%-43%] | right>unsure 15/19 79% [57%-91%] | right>missing 18/19 95% [75%-99%]
-    hundred_times    right>wrong 5/10 50% [24%-76%] | unsure>wrong 1/10 10% [2%-40%] | right>unsure 9/10 90% [60%-98%] | right>missing 10/10 100% [72%-100%]
-  en                 right>wrong 55/80 69% [58%-78%] | unsure>wrong 23/80 29% [20%-39%] | right>unsure 63/80 79% [69%-86%] | right>missing 60/80 75% [65%-83%]
-    changed_value    right>wrong 36/56 64% [51%-76%] | unsure>wrong 18/56 32% [21%-45%] | right>unsure 42/56 75% [62%-84%] | right>missing 43/56 77% [64%-86%]
-    era_year_off     right>wrong 20/31 65% [47%-79%] | unsure>wrong 15/31 48% [32%-65%] | right>unsure 21/31 68% [50%-81%] | right>missing 23/31 74% [57%-86%]
-    wrong_era        right>wrong 21/27 78% [59%-89%] | unsure>wrong 12/27 44% [28%-63%] | right>unsure 23/27 85% [68%-94%] | right>missing 19/27 70% [52%-84%]
-    ten_times        right>wrong 6/13 46% [23%-71%] | unsure>wrong 2/13 15% [4%-42%] | right>unsure 9/13 69% [42%-87%] | right>missing 12/13 92% [67%-99%]
-    guessed_year     right>wrong 17/19 89% [69%-97%] | unsure>wrong 12/19 63% [41%-81%] | right>unsure 15/19 79% [57%-91%] | right>missing 10/19 53% [32%-73%]
-    wrong_unit       right>wrong 6/12 50% [25%-75%] | unsure>wrong 4/12 33% [14%-61%] | right>unsure 8/12 67% [39%-86%] | right>missing 10/12 83% [55%-95%]
-    neighbour_value  right>wrong 19/24 79% [60%-91%] | unsure>wrong 5/24 21% [9%-40%] | right>unsure 21/24 88% [69%-96%] | right>missing 17/24 71% [51%-85%]
-    one_tenth        right>wrong 7/11 64% [35%-85%] | unsure>wrong 3/11 27% [10%-57%] | right>unsure 8/11 73% [43%-90%] | right>missing 7/11 64% [35%-85%]
-    rolled_wrong_way right>wrong 3/4 75% [30%-95%] | unsure>wrong 0/4 0% [0%-49%] | right>unsure 4/4 100% [51%-100%] | right>missing 3/4 75% [30%-95%]
-    not_rolled       right>wrong 2/7 29% [8%-64%] | unsure>wrong 1/7 14% [3%-51%] | right>unsure 3/7 43% [16%-75%] | right>missing 6/7 86% [49%-97%]
-    lost_minus       right>wrong 2/5 40% [12%-77%] | unsure>wrong 1/5 20% [4%-62%] | right>unsure 4/5 80% [38%-96%] | right>missing 5/5 100% [57%-100%]
-    dropped_oku      right>wrong 2/2 100% [34%-100%] | unsure>wrong 1/2 50% [9%-91%] | right>unsure 2/2 100% [34%-100%] | right>missing 2/2 100% [34%-100%]
+  all                right>wrong 154/240 64% [58%-70%] | unsure>wrong 79/240 33% [27%-39%] | right>unsure 184/240 77% [71%-82%] | right>missing 185/240 77% [71%-82%] | all in order 39/240
+  ja                 right>wrong 99/160 62% [54%-69%] | unsure>wrong 56/160 35% [28%-43%] | right>unsure 121/160 76% [68%-82%] | right>missing 125/160 78% [71%-84%] | all in order 29/160
+    unit_ignored     right>wrong 8/19 42% [23%-64%] | unsure>wrong 4/19 21% [9%-43%] | right>unsure 15/19 79% [57%-91%] | right>missing 18/19 95% [75%-99%] | all in order 1/19
+    hundred_times    right>wrong 5/10 50% [24%-76%] | unsure>wrong 1/10 10% [2%-40%] | right>unsure 9/10 90% [60%-98%] | right>missing 10/10 100% [72%-100%] | all in order 0/10
+  en                 right>wrong 55/80 69% [58%-78%] | unsure>wrong 23/80 29% [20%-39%] | right>unsure 63/80 79% [69%-86%] | right>missing 60/80 75% [65%-83%] | all in order 10/80
+    changed_value    right>wrong 36/56 64% [51%-76%] | unsure>wrong 18/56 32% [21%-45%] | right>unsure 42/56 75% [62%-84%] | right>missing 43/56 77% [64%-86%] | all in order 8/56
+    era_year_off     right>wrong 20/31 65% [47%-79%] | unsure>wrong 15/31 48% [32%-65%] | right>unsure 21/31 68% [50%-81%] | right>missing 23/31 74% [57%-86%] | all in order 6/31
+    wrong_era        right>wrong 21/27 78% [59%-89%] | unsure>wrong 12/27 44% [28%-63%] | right>unsure 23/27 85% [68%-94%] | right>missing 19/27 70% [52%-84%] | all in order 8/27
+    ten_times        right>wrong 6/13 46% [23%-71%] | unsure>wrong 2/13 15% [4%-42%] | right>unsure 9/13 69% [42%-87%] | right>missing 12/13 92% [67%-99%] | all in order 0/13
+    guessed_year     right>wrong 17/19 89% [69%-97%] | unsure>wrong 12/19 63% [41%-81%] | right>unsure 15/19 79% [57%-91%] | right>missing 10/19 53% [32%-73%] | all in order 10/19
+    wrong_unit       right>wrong 6/12 50% [25%-75%] | unsure>wrong 4/12 33% [14%-61%] | right>unsure 8/12 67% [39%-86%] | right>missing 10/12 83% [55%-95%] | all in order 1/12
+    neighbour_value  right>wrong 19/24 79% [60%-91%] | unsure>wrong 5/24 21% [9%-40%] | right>unsure 21/24 88% [69%-96%] | right>missing 17/24 71% [51%-85%] | all in order 2/24
+    one_tenth        right>wrong 7/11 64% [35%-85%] | unsure>wrong 3/11 27% [10%-57%] | right>unsure 8/11 73% [43%-90%] | right>missing 7/11 64% [35%-85%] | all in order 2/11
+    rolled_wrong_way right>wrong 3/4 75% [30%-95%] | unsure>wrong 0/4 0% [0%-49%] | right>unsure 4/4 100% [51%-100%] | right>missing 3/4 75% [30%-95%] | all in order 0/4
+    not_rolled       right>wrong 2/7 29% [8%-64%] | unsure>wrong 1/7 14% [3%-51%] | right>unsure 3/7 43% [16%-75%] | right>missing 6/7 86% [49%-97%] | all in order 0/7
+    lost_minus       right>wrong 2/5 40% [12%-77%] | unsure>wrong 1/5 20% [4%-62%] | right>unsure 4/5 80% [38%-96%] | right>missing 5/5 100% [57%-100%] | all in order 0/5
+    dropped_oku      right>wrong 2/2 100% [34%-100%] | unsure>wrong 1/2 50% [9%-91%] | right>unsure 2/2 100% [34%-100%] | right>missing 2/2 100% [34%-100%] | all in order 1/2
 ## current top adapter (registration 889) on test_real.jsonl
-  all                right>wrong 224/302 74% [69%-79%] | unsure>wrong 85/302 28% [23%-33%] | right>unsure 288/302 95% [92%-97%]
-  llama3b            right>wrong 58/69 84% [74%-91%] | unsure>wrong 21/69 30% [21%-42%] | right>unsure 69/69 100% [95%-100%]
-    right answer is real right>wrong 121/159 76% [69%-82%] | unsure>wrong 38/159 24% [18%-31%] | right>unsure 154/159 97% [93%-99%]
-  qwen3_8b           right>wrong 23/37 62% [46%-76%] | unsure>wrong 6/37 16% [8%-31%] | right>unsure 33/37 89% [75%-96%]
-  qwen3b             right>wrong 22/65 34% [24%-46%] | unsure>wrong 2/65 3% [1%-11%] | right>unsure 62/65 95% [87%-98%]
-  gemma2b            right>wrong 121/131 92% [87%-96%] | unsure>wrong 56/131 43% [35%-51%] | right>unsure 124/131 95% [89%-97%]
-    right answer is written right>wrong 103/143 72% [64%-79%] | unsure>wrong 47/143 33% [26%-41%] | right>unsure 134/143 94% [88%-97%]
+  all                right>wrong 224/302 74% [69%-79%] | unsure>wrong 85/302 28% [23%-33%] | right>unsure 288/302 95% [92%-97%] | all in order 78/302
+  llama3b            right>wrong 58/69 84% [74%-91%] | unsure>wrong 21/69 30% [21%-42%] | right>unsure 69/69 100% [95%-100%] | all in order 21/69
+    right answer is real right>wrong 121/159 76% [69%-82%] | unsure>wrong 38/159 24% [18%-31%] | right>unsure 154/159 97% [93%-99%] | all in order 36/159
+  qwen3_8b           right>wrong 23/37 62% [46%-76%] | unsure>wrong 6/37 16% [8%-31%] | right>unsure 33/37 89% [75%-96%] | all in order 5/37
+  qwen3b             right>wrong 22/65 34% [24%-46%] | unsure>wrong 2/65 3% [1%-11%] | right>unsure 62/65 95% [87%-98%] | all in order 2/65
+  gemma2b            right>wrong 121/131 92% [87%-96%] | unsure>wrong 56/131 43% [35%-51%] | right>unsure 124/131 95% [89%-97%] | all in order 50/131
+    right answer is written right>wrong 103/143 72% [64%-79%] | unsure>wrong 47/143 33% [26%-41%] | right>unsure 134/143 94% [88%-97%] | all in order 42/143
 ## current top adapter (registration 889) on test_iid.jsonl
-  all                right>wrong 185/240 77% [71%-82%] | unsure>wrong 111/240 46% [40%-53%] | right>unsure 205/240 85% [80%-89%] | right>missing 204/240 85% [80%-89%]
-  ja                 right>wrong 114/160 71% [64%-78%] | unsure>wrong 65/160 41% [33%-48%] | right>unsure 129/160 81% [74%-86%] | right>missing 131/160 82% [75%-87%]
-    wrong_unit       right>wrong 8/18 44% [25%-66%] | unsure>wrong 3/18 17% [6%-39%] | right>unsure 13/18 72% [49%-88%] | right>missing 15/18 83% [61%-94%]
-    era_year_off     right>wrong 15/17 88% [66%-97%] | unsure>wrong 8/17 47% [26%-69%] | right>unsure 15/17 88% [66%-97%] | right>missing 13/17 76% [53%-90%]
-  en                 right>wrong 71/80 89% [80%-94%] | unsure>wrong 46/80 57% [47%-68%] | right>unsure 76/80 95% [88%-98%] | right>missing 73/80 91% [83%-96%]
-    neighbour_value  right>wrong 22/23 96% [79%-99%] | unsure>wrong 14/23 61% [41%-78%] | right>unsure 22/23 96% [79%-99%] | right>missing 22/23 96% [79%-99%]
-    unit_ignored     right>wrong 13/25 52% [33%-70%] | unsure>wrong 6/25 24% [11%-43%] | right>unsure 21/25 84% [65%-94%] | right>missing 22/25 88% [70%-96%]
-    one_tenth        right>wrong 13/18 72% [49%-88%] | unsure>wrong 5/18 28% [12%-51%] | right>unsure 15/18 83% [61%-94%] | right>missing 15/18 83% [61%-94%]
-    changed_value    right>wrong 49/57 86% [75%-93%] | unsure>wrong 32/57 56% [43%-68%] | right>unsure 54/57 95% [86%-98%] | right>missing 51/57 89% [79%-95%]
-    guessed_year     right>wrong 22/25 88% [70%-96%] | unsure>wrong 16/25 64% [45%-80%] | right>unsure 18/25 72% [52%-86%] | right>missing 18/25 72% [52%-86%]
-    ten_times        right>wrong 6/12 50% [25%-75%] | unsure>wrong 3/12 25% [9%-53%] | right>unsure 10/12 83% [55%-95%] | right>missing 9/12 75% [47%-91%]
-    rolled_wrong_way right>wrong 4/4 100% [51%-100%] | unsure>wrong 3/4 75% [30%-95%] | right>unsure 4/4 100% [51%-100%] | right>missing 4/4 100% [51%-100%]
-    hundred_times    right>wrong 11/16 69% [44%-86%] | unsure>wrong 4/16 25% [10%-49%] | right>unsure 14/16 88% [64%-97%] | right>missing 15/16 94% [72%-99%]
-    wrong_era        right>wrong 22/24 92% [74%-98%] | unsure>wrong 17/24 71% [51%-85%] | right>unsure 19/24 79% [60%-91%] | right>missing 19/24 79% [60%-91%]
-    not_rolled       right>wrong 0/1 0% [0%-79%] | unsure>wrong 0/1 0% [0%-79%] | right>unsure 0/1 0% [0%-79%] | right>missing 1/1 100% [21%-100%]
+  all                right>wrong 185/240 77% [71%-82%] | unsure>wrong 111/240 46% [40%-53%] | right>unsure 205/240 85% [80%-89%] | right>missing 204/240 85% [80%-89%] | all in order 91/240
+  ja                 right>wrong 114/160 71% [64%-78%] | unsure>wrong 65/160 41% [33%-48%] | right>unsure 129/160 81% [74%-86%] | right>missing 131/160 82% [75%-87%] | all in order 47/160
+    wrong_unit       right>wrong 8/18 44% [25%-66%] | unsure>wrong 3/18 17% [6%-39%] | right>unsure 13/18 72% [49%-88%] | right>missing 15/18 83% [61%-94%] | all in order 1/18
+    era_year_off     right>wrong 15/17 88% [66%-97%] | unsure>wrong 8/17 47% [26%-69%] | right>unsure 15/17 88% [66%-97%] | right>missing 13/17 76% [53%-90%] | all in order 7/17
+  en                 right>wrong 71/80 89% [80%-94%] | unsure>wrong 46/80 57% [47%-68%] | right>unsure 76/80 95% [88%-98%] | right>missing 73/80 91% [83%-96%] | all in order 44/80
+    neighbour_value  right>wrong 22/23 96% [79%-99%] | unsure>wrong 14/23 61% [41%-78%] | right>unsure 22/23 96% [79%-99%] | right>missing 22/23 96% [79%-99%] | all in order 13/23
+    unit_ignored     right>wrong 13/25 52% [33%-70%] | unsure>wrong 6/25 24% [11%-43%] | right>unsure 21/25 84% [65%-94%] | right>missing 22/25 88% [70%-96%] | all in order 5/25
+    one_tenth        right>wrong 13/18 72% [49%-88%] | unsure>wrong 5/18 28% [12%-51%] | right>unsure 15/18 83% [61%-94%] | right>missing 15/18 83% [61%-94%] | all in order 2/18
+    changed_value    right>wrong 49/57 86% [75%-93%] | unsure>wrong 32/57 56% [43%-68%] | right>unsure 54/57 95% [86%-98%] | right>missing 51/57 89% [79%-95%] | all in order 31/57
+    guessed_year     right>wrong 22/25 88% [70%-96%] | unsure>wrong 16/25 64% [45%-80%] | right>unsure 18/25 72% [52%-86%] | right>missing 18/25 72% [52%-86%] | all in order 9/25
+    ten_times        right>wrong 6/12 50% [25%-75%] | unsure>wrong 3/12 25% [9%-53%] | right>unsure 10/12 83% [55%-95%] | right>missing 9/12 75% [47%-91%] | all in order 3/12
+    rolled_wrong_way right>wrong 4/4 100% [51%-100%] | unsure>wrong 3/4 75% [30%-95%] | right>unsure 4/4 100% [51%-100%] | right>missing 4/4 100% [51%-100%] | all in order 3/4
+    hundred_times    right>wrong 11/16 69% [44%-86%] | unsure>wrong 4/16 25% [10%-49%] | right>unsure 14/16 88% [64%-97%] | right>missing 15/16 94% [72%-99%] | all in order 3/16
+    wrong_era        right>wrong 22/24 92% [74%-98%] | unsure>wrong 17/24 71% [51%-85%] | right>unsure 19/24 79% [60%-91%] | right>missing 19/24 79% [60%-91%] | all in order 14/24
+    not_rolled       right>wrong 0/1 0% [0%-79%] | unsure>wrong 0/1 0% [0%-79%] | right>unsure 0/1 0% [0%-79%] | right>missing 1/1 100% [21%-100%] | all in order 0/1
 ## current top adapter (registration 889) on test_ood.jsonl
-  all                right>wrong 190/240 79% [74%-84%] | unsure>wrong 131/240 55% [48%-61%] | right>unsure 204/240 85% [80%-89%] | right>missing 191/240 80% [74%-84%]
-  ja                 right>wrong 126/160 79% [72%-84%] | unsure>wrong 84/160 52% [45%-60%] | right>unsure 135/160 84% [78%-89%] | right>missing 120/160 75% [68%-81%]
-    unit_ignored     right>wrong 10/19 53% [32%-73%] | unsure>wrong 6/19 32% [15%-54%] | right>unsure 16/19 84% [62%-94%] | right>missing 13/19 68% [46%-85%]
-    hundred_times    right>wrong 8/10 80% [49%-94%] | unsure>wrong 3/10 30% [11%-60%] | right>unsure 9/10 90% [60%-98%] | right>missing 9/10 90% [60%-98%]
-  en                 right>wrong 64/80 80% [70%-87%] | unsure>wrong 47/80 59% [48%-69%] | right>unsure 69/80 86% [77%-92%] | right>missing 71/80 89% [80%-94%]
-    changed_value    right>wrong 46/56 82% [70%-90%] | unsure>wrong 29/56 52% [39%-64%] | right>unsure 52/56 93% [83%-97%] | right>missing 50/56 89% [79%-95%]
-    era_year_off     right>wrong 27/31 87% [71%-95%] | unsure>wrong 20/31 65% [47%-79%] | right>unsure 27/31 87% [71%-95%] | right>missing 24/31 77% [60%-89%]
-    wrong_era        right>wrong 25/27 93% [77%-98%] | unsure>wrong 20/27 74% [55%-87%] | right>unsure 24/27 89% [72%-96%] | right>missing 23/27 85% [68%-94%]
-    ten_times        right>wrong 7/13 54% [29%-77%] | unsure>wrong 2/13 15% [4%-42%] | right>unsure 12/13 92% [67%-99%] | right>missing 10/13 77% [50%-92%]
-    guessed_year     right>wrong 15/19 79% [57%-91%] | unsure>wrong 15/19 79% [57%-91%] | right>unsure 15/19 79% [57%-91%] | right>missing 14/19 74% [51%-88%]
-    wrong_unit       right>wrong 10/12 83% [55%-95%] | unsure>wrong 6/12 50% [25%-75%] | right>unsure 9/12 75% [47%-91%] | right>missing 10/12 83% [55%-95%]
-    neighbour_value  right>wrong 18/24 75% [55%-88%] | unsure>wrong 18/24 75% [55%-88%] | right>unsure 17/24 71% [51%-85%] | right>missing 21/24 88% [69%-96%]
-    one_tenth        right>wrong 8/11 73% [43%-90%] | unsure>wrong 2/11 18% [5%-48%] | right>unsure 10/11 91% [62%-98%] | right>missing 7/11 64% [35%-85%]
-    rolled_wrong_way right>wrong 3/4 75% [30%-95%] | unsure>wrong 3/4 75% [30%-95%] | right>unsure 1/4 25% [5%-70%] | right>missing 0/4 0% [0%-49%]
-    not_rolled       right>wrong 7/7 100% [65%-100%] | unsure>wrong 3/7 43% [16%-75%] | right>unsure 6/7 86% [49%-97%] | right>missing 7/7 100% [65%-100%]
-    lost_minus       right>wrong 4/5 80% [38%-96%] | unsure>wrong 3/5 60% [23%-88%] | right>unsure 4/5 80% [38%-96%] | right>missing 2/5 40% [12%-77%]
-    dropped_oku      right>wrong 2/2 100% [34%-100%] | unsure>wrong 1/2 50% [9%-91%] | right>unsure 2/2 100% [34%-100%] | right>missing 1/2 50% [9%-91%]
+  all                right>wrong 190/240 79% [74%-84%] | unsure>wrong 131/240 55% [48%-61%] | right>unsure 204/240 85% [80%-89%] | right>missing 191/240 80% [74%-84%] | all in order 105/240
+  ja                 right>wrong 126/160 79% [72%-84%] | unsure>wrong 84/160 52% [45%-60%] | right>unsure 135/160 84% [78%-89%] | right>missing 120/160 75% [68%-81%] | all in order 66/160
+    unit_ignored     right>wrong 10/19 53% [32%-73%] | unsure>wrong 6/19 32% [15%-54%] | right>unsure 16/19 84% [62%-94%] | right>missing 13/19 68% [46%-85%] | all in order 6/19
+    hundred_times    right>wrong 8/10 80% [49%-94%] | unsure>wrong 3/10 30% [11%-60%] | right>unsure 9/10 90% [60%-98%] | right>missing 9/10 90% [60%-98%] | all in order 3/10
+  en                 right>wrong 64/80 80% [70%-87%] | unsure>wrong 47/80 59% [48%-69%] | right>unsure 69/80 86% [77%-92%] | right>missing 71/80 89% [80%-94%] | all in order 39/80
+    changed_value    right>wrong 46/56 82% [70%-90%] | unsure>wrong 29/56 52% [39%-64%] | right>unsure 52/56 93% [83%-97%] | right>missing 50/56 89% [79%-95%] | all in order 28/56
+    era_year_off     right>wrong 27/31 87% [71%-95%] | unsure>wrong 20/31 65% [47%-79%] | right>unsure 27/31 87% [71%-95%] | right>missing 24/31 77% [60%-89%] | all in order 16/31
+    wrong_era        right>wrong 25/27 93% [77%-98%] | unsure>wrong 20/27 74% [55%-87%] | right>unsure 24/27 89% [72%-96%] | right>missing 23/27 85% [68%-94%] | all in order 17/27
+    ten_times        right>wrong 7/13 54% [29%-77%] | unsure>wrong 2/13 15% [4%-42%] | right>unsure 12/13 92% [67%-99%] | right>missing 10/13 77% [50%-92%] | all in order 2/13
+    guessed_year     right>wrong 15/19 79% [57%-91%] | unsure>wrong 15/19 79% [57%-91%] | right>unsure 15/19 79% [57%-91%] | right>missing 14/19 74% [51%-88%] | all in order 11/19
+    wrong_unit       right>wrong 10/12 83% [55%-95%] | unsure>wrong 6/12 50% [25%-75%] | right>unsure 9/12 75% [47%-91%] | right>missing 10/12 83% [55%-95%] | all in order 4/12
+    neighbour_value  right>wrong 18/24 75% [55%-88%] | unsure>wrong 18/24 75% [55%-88%] | right>unsure 17/24 71% [51%-85%] | right>missing 21/24 88% [69%-96%] | all in order 11/24
+    one_tenth        right>wrong 8/11 73% [43%-90%] | unsure>wrong 2/11 18% [5%-48%] | right>unsure 10/11 91% [62%-98%] | right>missing 7/11 64% [35%-85%] | all in order 1/11
+    rolled_wrong_way right>wrong 3/4 75% [30%-95%] | unsure>wrong 3/4 75% [30%-95%] | right>unsure 1/4 25% [5%-70%] | right>missing 0/4 0% [0%-49%] | all in order 1/4
+    not_rolled       right>wrong 7/7 100% [65%-100%] | unsure>wrong 3/7 43% [16%-75%] | right>unsure 6/7 86% [49%-97%] | right>missing 7/7 100% [65%-100%] | all in order 2/7
+    lost_minus       right>wrong 4/5 80% [38%-96%] | unsure>wrong 3/5 60% [23%-88%] | right>unsure 4/5 80% [38%-96%] | right>missing 2/5 40% [12%-77%] | all in order 2/5
+    dropped_oku      right>wrong 2/2 100% [34%-100%] | unsure>wrong 1/2 50% [9%-91%] | right>unsure 2/2 100% [34%-100%] | right>missing 1/2 50% [9%-91%] | all in order 1/2
