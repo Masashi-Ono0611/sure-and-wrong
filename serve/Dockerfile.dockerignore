@@ -2,3 +2,4 @@
 !serve/go.mod
 !serve/go.sum
 !release/*.safetensors
+!LICENSE

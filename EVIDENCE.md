@@ -8,8 +8,8 @@
 | Comparison with the shared model and registration 889 | `results/frozen_tests.txt`, `results/after_training_tests.txt` | done |
 | The adapter runs in the official engine | 12 inputs, largest difference 0.00002 from the ONNX graph; kit commit `5a91ed1`, engine sha256 `95436331…369bf` | done |
 | Use through the Telegraph MCP | `data/mcp/asks.jsonl`: 10 paid asks on 2026-12-28 (UTC), Sepolia, server 2.4.4, each with its signal hash and billing record | done |
-| The scoring server gives the same score bits on arm64, amd64 (emulated) and macOS | `serve/check.py` and `serve/batch30.json`, 30 texts, server with no network | done |
-| Public runnable endpoint | `serve/deploy-cloud-run.sh` | not done; rehearsed with fake commands only |
+| The scoring server gives the same score bits on Linux arm64 (Apple silicon), Linux amd64 (Intel) and macOS | `serve/check.py` and `serve/batch30.json`, 30 texts, server with outgoing connections blocked | done |
+| Public runnable endpoint | - | not done; the server runs on a Mac mini, not yet reachable from outside |
 | Registration on Sepolia | - | not done |
 | Win in the hidden competition | live adapter: 26 of 26 pairs on 2026-12-28 (reason text of registration 1818, `/api/wasm`) | not expected |
 

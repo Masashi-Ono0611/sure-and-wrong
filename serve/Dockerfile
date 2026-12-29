@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Telegraph's own scoring server (adapterexec) with our adapter. Build from the adapters/ folder:
-#   docker build -f serve/Dockerfile -t sure-and-wrong .      (add --platform linux/amd64 and use the tag sure-and-wrong:amd64 for a cloud host)
+#   docker build -f serve/Dockerfile -t sure-and-wrong .      (add --platform linux/amd64 and use the tag sure-and-wrong:amd64 for an Intel host)
 # serve/go.mod and serve/go.sum replace the kit's files: go-ethereum 1.16.9 and x/crypto 0.62.0 fix known High findings.
 FROM golang:1.26-bookworm@sha256:d82c8c8dab5c865232fec0667bc1d1e7796800739ec1cac0c9ba88dd744adeb0 AS build
 ADD https://github.com/telegraphprotocol/telegraph-wasm-baseline.git#5a91ed1fcb0937a257f9f0107ea617a7f2ad221a /src
@@ -25,6 +25,7 @@ USER 65532
 COPY --from=model /m /m
 COPY --from=build /src/LICENSE /LICENSE.telegraph-kit
 COPY --from=build /adapterexec /adapterexec
+COPY LICENSE /LICENSE
 COPY --chmod=444 release/CONTENT_EXTRACTION.safetensors /CONTENT_EXTRACTION.safetensors
 ENV FOUNDATION_MODEL_PATH=/m/foundation.json \
     FOUNDATION_MODEL_HASH=ec915083f2861de46875bfafee1a9c93070d81d71a91cb22689a4adb4705b726 \

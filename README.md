@@ -142,15 +142,20 @@ docker run --rm -p 127.0.0.1:8080:8080 --read-only --cap-drop ALL sure-and-wrong
 python3 serve/check.py http://127.0.0.1:8080   # 30 texts, as a validator sends; every score must match bit for bit
 ```
 
-We ran it with no network. All times are from one Apple silicon laptop, not from a cloud host.
+For these runs the server could not open any connection of its own. On the Mac mini a firewall rule did that; the command above does not.
 
-| Build | Texts | Limit | Time | Peak memory |
+| Machine | Texts | Limit | Time | Peak memory |
 |---|---|---|---|---|
-| arm64 | 30, one of them 512 tokens | 2 CPUs, 8 GB | 66 s | not measured |
-| amd64, emulated | the same 30 | 2 CPUs, 8 GB | 198 s | 2.1 GB |
-| arm64 | 30, all 512 tokens | 1 CPU, 4 GB | 247 s | 2.5 GB |
+| Apple silicon laptop | 30, one of them 512 tokens | 2 CPUs, 8 GB | 66 s | not measured |
+| Intel Mac mini (i7-8700B), in a VM | the same 30 | 2 CPUs, 5 GB | 209 s | not measured |
+| Apple silicon laptop | 30, all 512 tokens | 1 CPU, 4 GB | 247 s | 2.5 GiB |
+| Intel Mac mini (i7-8700B), in a VM | 30, all 512 tokens | 2 CPUs, 5 GB | 936 s | not measured |
 
-The first two gave the same score bits as the server built on macOS. A validator allows 30 minutes.
-`serve/deploy-cloud-run.sh` is written for Google Cloud Run. It has only been rehearsed with fake commands so far.
+On the mixed 30 both machines gave the same score bits as the server built on macOS. While scoring, the
+server kept one core busy. On the laptop, 4 CPUs instead of 1 took 243 s instead of 247 s for the longest batch. A validator allows 30 minutes. If two of the
+longest batches reached the Mac mini together, the second would take about 31 minutes and miss that limit.
+
+Code and adapter: MIT, see `LICENSE`. The base model is Telegraph's fine-tune of MiniCheck-DeBERTa-v3-Large (MIT, Liyan Tang and others).
+`serve/go.mod` and `serve/go.sum` come from Telegraph's participant kit, with two versions raised.
 
 Holidays: Cabinet Office of Japan, `syukujitsu.csv`. Code and text were written with Claude (AI).
