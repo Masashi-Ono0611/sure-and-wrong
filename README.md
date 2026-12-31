@@ -99,9 +99,9 @@ Full tables: `results/`. A rule with no model ("the shorter answer wins") alread
 
 ## What this does not show
 
-- It does not show that we would win on the network. On 28 December the live adapter got 26 of 26 pairs right in the official test for this family
-  (see registration 1818). A new adapter must be ahead by 2 pairs, so nobody can win while it stays perfect. Our point is that those pairs do
-  not catch the mistake in this README.
+- It did not win on the network. The official test of 29 December stopped after 24 of 29 pairs: ours had 23 right, and the live adapter
+  (registration 889) had all 29. A new adapter must be ahead by 2 pairs, so nobody can win while it stays perfect. Our point is that those
+  pairs do not catch the mistake in this README.
 - The test documents are made up. The numbers here are results on synthetic documents, not on documents from real companies.
 - The real wrong answers come from small models (2B to 8B). On this task the network's miners were much better.
 - In the real-answer test only the wrong answers are always real. Our code wrote all the "not sure" answers and 143 of the 302 right ones.
